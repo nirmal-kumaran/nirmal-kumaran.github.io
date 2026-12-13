@@ -1,22 +1,96 @@
 ---
 layout: default
 ---
-<section class="lede">
-  <h1>About</h1>
-  <p style="margin-top:14px">I'm a robotics and computer vision engineer. I work on how robots perceive and act: robot learning, reinforcement learning, Vision-Language-Action models and world models, and making these systems run in real time on real hardware.</p>
-  <p>At LAT Aerospace I build detection, tracking and video stabilization for UAV gimbal cameras on embedded GPUs. Before this, I worked on multi-agent reinforcement learning for underwater vehicles with Dr. Giulia De Masi at Sorbonne University Abu Dhabi, and on Vision-Language-Action models for robot manipulation at Mowito Automations. At IIT Madras, I worked with Dr. Abhilash Somayajula at the MAV Lab on multi-agent reinforcement learning for ship collision avoidance and pursuit-evasion, and graduated in Mechanical Engineering in 2026.</p>
-  <p>Feel free to <a href="mailto:{{ site.email }}">get in touch</a>.</p>
+<section class="intro">
+  <div>
+    <h1>Nirmal Kumaran</h1>
+    <p>I'm a computer vision engineer at LAT Aerospace. I write the software that lets a drone's camera find things, follow them and hold a steady picture.</p>
+    <p>I studied mechanical engineering at IIT Madras and graduated in 2026. I designed suspension and brake parts for our Formula Bharat car, then got into robotics at the MAV Lab, where I spent two years teaching simulated ships not to hit each other. I've also worked on a robot arm that routes car wiring, and on underwater vehicles in Abu Dhabi.</p>
+    <p>What I most want to work on is robot learning, especially world models and Vision-Language-Action models.</p>
+    <div class="links">
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="{{ site.scholar }}">Google Scholar</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="{{ site.orcid }}">ORCID</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/img/profile.jpg' | relative_url }}?v=3" alt="Nirmal Kumaran" width="190" height="190">
 </section>
 
-<section>
-  <h2>Research interests</h2>
-  <div class="tags">
-    <span class="tag">Physical AI</span>
-    <span class="tag">Robot learning</span>
-    <span class="tag">Vision-Language-Action models</span>
-    <span class="tag">World models</span>
-    <span class="tag">Multi-agent reinforcement learning</span>
-    <span class="tag">Real-time perception</span>
-    <span class="tag">Marine and aerial autonomy</span>
-  </div>
+<section id="work">
+  <h2>Work</h2>
+
+  <article>
+    <h3>Tracking small targets from a drone</h3>
+    <div class="meta">Computer Vision Engineer, LAT Aerospace. Aug 2026 – now</div>
+    <p>The drone carries a visible and a thermal camera on a gimbal, and everything has to run live on a Jetson on board. I wrote a tracker for targets that are only 4 to 30 pixels across, and a stabilizer that takes out the shake but leaves deliberate camera pans alone. I also worked on a tracker that keeps hold of a single target when something blocks the view, and cut the network to half its depth so it runs 3.3 times faster.</p>
+  </article>
+
+  <article>
+    <h3>Underwater vehicles that search as a team</h3>
+    <div class="meta">Research Intern with Dr. Giulia De Masi, MEERA Lab, Sorbonne University Abu Dhabi. Jun – Jul 2026</div>
+    <p>Five vehicles search the seabed with noisy sonar, and they can only talk to each other at short range. I built the simulator and trained one policy that all five share, using multi-agent reinforcement learning. They swap maps when they get close enough. Even with 90% of their messages lost, they keep 92% of their search success. When the policy isn't sure what to do, it asks a classical planner for help. That works as well as running the planner all the time, and takes 42% of the compute.</p>
+  </article>
+
+  <article>
+    <h3>Routing car wiring with a robot arm</h3>
+    <div class="meta">AI Intern, Mowito Automations. Dec 2025 – Jan 2026</div>
+    <p>Wire harnesses are floppy, and routing one takes a lot of steps. I recorded demonstrations by teleoperating an SO-101 arm, fine-tuned π0.5 (a Vision-Language-Action model) and compared it with SmolVLA and ACT on grasping, routing and clipping. I also split the full job into short skills that are trained separately, with a planner to put them in order.</p>
+  </article>
+
+  <article>
+    <h3>Ships that learn to avoid each other</h3>
+    <div class="meta">Undergraduate Researcher with Dr. Abhilash Somayajula, MAV Lab, IIT Madras. Apr 2024 – May 2026</div>
+    <p>I trained groups of three to eight simulated ships, all with different dynamics, to get through busy water without colliding. They picked up COLREG, the traffic rules ships follow at sea, on their own. I also built an attention model that scores how likely a ship is to collide with the ones around it.</p>
+  </article>
+
+  <article>
+    <h3>Escaping pursuers at sea</h3>
+    <div class="meta">Also at the MAV Lab. Jul 2025 – May 2026</div>
+    <p>One ship tries to get away while several others hunt it. I built the simulator, planned the escape with inverse reinforcement learning, and wrote the hunting strategies for the pursuers.</p>
+  </article>
+
+  <article>
+    <h3>Lift control for a hydrofoil ferry</h3>
+    <div class="meta">Software and Controls Intern, Pravahan Engineering. May – Jul 2025</div>
+    <p>Hydrofoils lift a boat out of the water so there's less drag. I modelled the ferry's lift in simulation and designed the PID controller that keeps it stable at cruise.</p>
+  </article>
+
+  <article>
+    <h3>Pick and place with a KUKA youBot</h3>
+    <div class="meta">Motion planning course project, IIT Madras</div>
+    <p>The youBot is an arm on a moving base. In simulation, I compared planning for both together with planning for each separately, using RRT* for the arm and A* for the base.</p>
+  </article>
+</section>
+
+<section id="paper">
+  <h2>Paper</h2>
+  <article>
+    <h3><a href="https://doi.org/10.1109/OCEANS66983.2026.11616867">FUSED-Net: Fast Underwater Super-Resolution and Enhancement Distillation Network</a></h3>
+    <div class="meta">Nirmal Kumaran, S. Venkatesan, G. Gurudev, A. Bhayani, A. Somayajula. IEEE OCEANS 2026, Sanya</div>
+    <p>Underwater photos come out hazy and tinted. FUSED-Net cleans them up and upscales them 4 times. We trained a small network to copy a much bigger one. The small one is 50 times smaller and takes 30 ms per image instead of 400.</p>
+  </article>
+</section>
+
+<section id="competitions">
+  <h2>Competitions</h2>
+
+  <article>
+    <h3>Swarm Drone Rescue Challenge</h3>
+    <div class="meta">ENSTA Paris, run by CIEDS and DRDO</div>
+    <p>I competed twice, against more than 30 Indian and French teams, and we came 1st once and 3rd once. I worked on the flight controller (trained with PPO), how the drones coordinate without a leader, path planning, and finding their position without GPS.</p>
+  </article>
+
+  <article>
+    <h3>Njord, VRX and RoboBoat</h3>
+    <div class="meta">Team Head, Team Aritra, IIT Madras. Jan 2025 – May 2026</div>
+    <p>Aritra is IIT Madras's autonomous boat team. We designed and built our own boat for the Njord challenge in Norway, where I worked on holding position, mapping obstacles with camera and LiDAR, and localization. As team head I coordinated our competition entries and helped keep the Royal Norwegian Embassy on as our main sponsor. I also introduced over 100 school students to marine robotics at an outreach event.</p>
+  </article>
+
+  <article>
+    <h3>Formula Bharat 2024</h3>
+    <div class="meta">Formula Student, electric class</div>
+    <p>It was our EV team's second year, and we finished 2nd overall out of more than 31 teams. We also won the Engineering Design Challenge, Best Battery Pack Design and the MathWorks Modelling Award. I designed the composite brake pedal and a carbon-fibre suspension arm that came out 25% lighter than steel tube.</p>
+  </article>
 </section>
