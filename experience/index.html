@@ -3,7 +3,6 @@ layout: default
 title: Experience
 ---
 <h1>Experience</h1>
-<p class="lede-text">The thread through my work is getting learned systems to behave well on real machines: on the water, under it, in the air and on a robot arm. I like problems where the model is only half the answer and the other half is making it hold up under noise, delay and limited hardware.</p>
 
 <section>
   <h2>Work and research</h2>
@@ -11,45 +10,50 @@ title: Experience
   <div class="entry">
     <div class="entry-head"><h3>LAT Aerospace</h3><span class="when">Aug 2026 – present</span></div>
     <div class="org">Computer Vision Engineer</div>
-    <p>I build the eyes of a drone's gimbal camera: detecting and tracking targets in visible and thermal video, and keeping the picture steady, all live on a small embedded GPU. Most of the work is about what happens when a good model meets a moving camera and a tight compute budget. I made a large transformer tracker half as deep and several times faster without losing accuracy, and learned that on embedded hardware, memory and data movement matter as much as the network itself.</p>
+    <p>Working on perception for UAV gimbal cameras: detecting and tracking small targets in visible and thermal video, and stabilizing the footage, all live on a Jetson Orin NX. The multi-object tracker handles targets only 4–30 px across, and the stabilizer runs in under 3 ms per frame. Distilled the transformer single-object tracker to half its depth, which made it 3.3× faster in TensorRT with no loss in accuracy.</p>
   </div>
 
   <div class="entry">
     <div class="entry-head"><h3>MEERA Lab, Sorbonne University Abu Dhabi</h3><span class="when">Jun – Jul 2026</span></div>
     <div class="org">Research Intern, with Dr. Giulia De Masi</div>
-    <p>I studied how a team of underwater vehicles can search the seabed together when their sonar is unreliable and their acoustic links drop most messages. I trained the team with multi-agent reinforcement learning so the vehicles divide the area on their own and share what they find when they come within range. The idea I'm proudest of is letting the learned policy notice its own uncertainty and ask a classical planner for help only then, which keeps the planner's quality at a fraction of its cost.</p>
+    <p>Trained a team of five underwater vehicles to search the seabed using multi-agent RL (MAPPO), with noisy sonar and acoustic links that drop most messages. The vehicles split up the area themselves and share their maps when in range, and the team keeps 92% of its search success even when 90% of messages are lost. When the policy is unsure, it calls a classical planner for that decision only. This performs as well as running the planner all the time, at 42% of the compute.</p>
   </div>
 
   <div class="entry">
     <div class="entry-head"><h3>Mowito Automations</h3><span class="when">Dec 2025 – Jan 2026</span></div>
     <div class="org">AI Intern</div>
-    <p>I worked on teaching a robot arm to route wire harnesses for car assembly, a long task with a floppy, unpredictable object. I collected demonstrations, adapted Vision-Language-Action models (π0.5 and SmolVLA) and compared them with ACT. Seeing where these large pretrained models succeed and where they lose the thread led me to split the task into short learned skills under a simple planner, and it is what drew me towards world models.</p>
+    <p>Worked on getting a robot arm to route wire harnesses for car assembly. Collected teleoperated demonstrations, fine-tuned π0.5, and compared π0.5 and SmolVLA against an ACT baseline. The models tended to lose track over the full task, so I split it into short learned skills sequenced by a simple planner.</p>
   </div>
 
   <div class="entry">
     <div class="entry-head"><h3>MAV Lab, IIT Madras</h3><span class="when">Apr 2024 – May 2026</span></div>
-    <div class="org">Undergraduate researcher, with Dr. Abhilash Somayajula</div>
-    <p>My first research home. I used multi-agent reinforcement learning to teach ships with different dynamics to avoid each other in busy waters, and found that the agents could discover rule-following behaviour on their own. I also worked on pursuit and evasion, where an evading ship learns to escape several pursuers. It is where I learned to build my own simulators and to be careful about what a reward actually teaches.</p>
+    <div class="org">Undergraduate Researcher, with Dr. Abhilash Somayajula</div>
+    <p>Used multi-agent RL to train ships with different dynamics to avoid collisions in busy waters. The agents picked up behaviour consistent with COLREG, the maritime collision rules, on their own. Also worked on pursuit and evasion, where one ship has to escape several pursuers, and built the ship simulator for it.</p>
   </div>
 
   <div class="entry">
     <div class="entry-head"><h3>Pravahan Engineering</h3><span class="when">May – Jul 2025</span></div>
     <div class="org">Software and Controls Intern</div>
-    <p>I modelled the dynamics of a hydrofoil ferry and designed the closed-loop control that keeps it lifted and stable at cruise, a reminder that good classical control is still the foundation under everything learned.</p>
+    <p>Modelled the dynamics of a hydrofoil ferry and designed the PID control that holds its lift and keeps it stable at cruise.</p>
   </div>
 </section>
 
 <section>
-  <h2>Leading Team Aritra</h2>
-  <p>From 2024 to 2026 I led Team Aritra, IIT Madras's autonomous surface vessel team, through international competitions including Njord in Norway, VRX and RoboBoat. Beyond the boat itself, I kept our partnership with the Royal Norwegian Embassy going and enjoyed showing school students what marine robotics can do.</p>
+  <h2>Leadership</h2>
+
+  <div class="entry">
+    <div class="entry-head"><h3>Team Aritra, IIT Madras</h3><span class="when">Jan 2025 – May 2026</span></div>
+    <div class="org">Team Head</div>
+    <p>Led the institute's autonomous surface vessel team through international competitions including Njord (Norway), VRX and RoboBoat. Helped keep the Royal Norwegian Embassy on as our primary sponsor, and introduced 100+ school students to marine robotics at an institute outreach event.</p>
+  </div>
 </section>
 
 <section>
   <h2>Recognition</h2>
   <ul class="bullets">
-    <li>1st and 3rd place in the Indo-French Swarm Drone Rescue Challenge, with an award from DRDO and CIEDS.</li>
-    <li>Supported by the Royal Norwegian Embassy for our work in the Njord Autonomous Ship Challenge.</li>
-    <li>Formula Bharat 2024: 2nd overall (EV) as a second-year team, and winner of the Engineering Design Challenge, Best Battery Pack Design and the MathWorks Modelling Award.</li>
+    <li>Indo-French Swarm Drone Rescue Challenge: 1st and 3rd place, awarded by DRDO and CIEDS.</li>
+    <li>Formula Bharat 2024: 2nd overall (EV) as a second-year team. Won the Engineering Design Challenge, Best Battery Pack Design and the MathWorks Modelling Award.</li>
+    <li>Njord Autonomous Ship Challenge: supported by the Royal Norwegian Embassy.</li>
   </ul>
 </section>
 
@@ -59,6 +63,11 @@ title: Experience
 </section>
 
 <section>
-  <h2>Tools I work with</h2>
-  <p>Python, C++ and CUDA; PyTorch, TensorRT and LeRobot for learning and deployment; ROS, Isaac Sim, Gazebo and VMAS for robots and simulation; and SolidWorks, Ansys and Simulink from my mechanical side.</p>
+  <h2>Tools</h2>
+  <ul class="bullets">
+    <li>Programming: Python, C++, CUDA, MATLAB</li>
+    <li>Learning and deployment: PyTorch, TensorRT, LeRobot, Stable Baselines, Ray</li>
+    <li>Robotics and simulation: ROS, Isaac Sim, Gazebo, CoppeliaSim, VMAS</li>
+    <li>Mechanical: SolidWorks, Fusion 360, Ansys, Simulink</li>
+  </ul>
 </section>
